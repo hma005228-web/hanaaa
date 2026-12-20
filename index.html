@@ -43,7 +43,7 @@
 </style>
 
 <div dir="rtl" lang="ar">
-  <h1 class="sr">هنا</h1>
+  <h1 class="sr">هنونتي</h1>
   <canvas id="stage" aria-label="وردة بنفسجية مضيئة تتكوّن من آلاف النقاط تحت شفق قطبي" role="img"></canvas>
   <button id="replay" type="button" aria-label="إعادة التشغيل">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4v4.5H8"/></svg>
@@ -414,7 +414,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER, quad);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
 /* --- the name, built from particles --- */
-const WORD = 'هنا';
+const WORD = 'هنونتي';
 let textBuf = null, textCount = 0;
 function buildText(){
   const cw = 1100, ch = 520, c = document.createElement('canvas'); c.width = cw; c.height = ch;
