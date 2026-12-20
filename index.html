@@ -1,5 +1,5 @@
 <title>وردة الشفق</title>
-<meta name="claude:search" content="Full-screen animated night scene. A word of love in Arabic assembles from glowing particles, dissolves, then a luminous purple passion flower grows from the ground out of thousands of light dots, with side vines, small flowers, stars and a magenta aurora reflected on a dark floor. Drag or move the pointer to turn the view.">
+<meta name="claude:search" content="Full-screen animated night scene. The name Hana in Arabic assembles from glowing particles, dissolves, then a luminous purple passion flower grows from the ground out of thousands of light dots, with side vines, small flowers, stars and a magenta aurora reflected on a dark floor. Drag or move the pointer to turn the view.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap">
 <style>
@@ -413,7 +413,8 @@ const quad = gl.createBuffer();
 gl.bindBuffer(gl.ARRAY_BUFFER, quad);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
-/* --- the word, built from particles --- */
+/* --- the name, built from particles --- */
+const WORD = 'هنا';
 let textBuf = null, textCount = 0;
 function buildText(){
   const cw = 1100, ch = 520, c = document.createElement('canvas'); c.width = cw; c.height = ch;
@@ -421,9 +422,9 @@ function buildText(){
   let fs = 340;
   const family = '"Aref Ruqaa", "Amiri", "Noto Naskh Arabic", serif';
   x.font = `700 ${fs}px ${family}`;
-  const mw = x.measureText('بحبك').width; fs = Math.min(fs*880/mw, 400);
+  const mw = x.measureText(WORD).width; fs = Math.min(fs*880/mw, 400);
   x.font = `700 ${fs}px ${family}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
-  x.fillStyle = '#fff'; x.fillText('بحبك', cw/2, ch/2 + fs*0.02);
+  x.fillStyle = '#fff'; x.fillText(WORD, cw/2, ch/2 + fs*0.02);
   const img = x.getImageData(0, 0, cw, ch).data, step = 3, data = [];
   const k = 0.92/880, cxw = 0, cyw = 0.07;
   for (let py = 0; py < ch; py += step) for (let px = 0; px < cw; px += step){
@@ -521,7 +522,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-const fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('700 200px "Aref Ruqaa"', 'بحبك').catch(() => {}) : Promise.resolve();
+const fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('700 200px "Aref Ruqaa"', WORD).catch(() => {}) : Promise.resolve();
 Promise.race([fontReady, new Promise(r => setTimeout(r, 2500))]).then(() => {
   buildText(); t0 = performance.now(); window.__ready = true; requestAnimationFrame(frame);
 });
